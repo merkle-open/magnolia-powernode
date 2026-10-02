@@ -59,6 +59,13 @@ public abstract class AbstractPowerNode<N extends AbstractPowerNode<N>> extends 
 	protected N wrapNode(final Node node) {
 		return getContentDecorator().wrapNode(node);
 	}
+	@Override
+	protected boolean isWrapping(final Node node) {
+		if(getContentDecorator().isMissingNode(node)) {
+			return false;
+		}
+		return super.isWrapping(node);
+	}
 
 	public Optional<String> getTemplate() {
 		return getProperty(NodeTypes.Renderable.TEMPLATE, ValueConverter::getString);
