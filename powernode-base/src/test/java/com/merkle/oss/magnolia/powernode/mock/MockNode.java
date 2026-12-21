@@ -1,12 +1,17 @@
 package com.merkle.oss.magnolia.powernode.mock;
 
 
-import jakarta.annotation.Nullable;
+import java.util.Collections;
+import java.util.Map;
+import java.util.Objects;
+
 import javax.jcr.Node;
 import javax.jcr.RepositoryException;
 import javax.jcr.Session;
+import javax.jcr.Value;
 import javax.jcr.nodetype.NodeType;
-import java.util.Objects;
+
+import jakarta.annotation.Nullable;
 
 public class MockNode extends info.magnolia.test.mock.jcr.MockNode {
 	@Nullable
@@ -16,13 +21,14 @@ public class MockNode extends info.magnolia.test.mock.jcr.MockNode {
 		super(session);
 		setPrimaryType("rep:root");
 	}
-
 	public MockNode(final String name) {
 		this(name, "nt:base");
 	}
-
 	public MockNode(final String name, final String primaryNodeType) {
-		super(name);
+		this(name, primaryNodeType, Collections.emptyMap(), Collections.emptyMap());
+	}
+	public MockNode(final String name, final String primaryNodeType, final Map<String, ? extends Value> properties, final Map<String, info.magnolia.test.mock.jcr.MockNode> children) {
+		super(name, properties, children);
 		setPrimaryType(primaryNodeType);
 	}
 
@@ -55,6 +61,11 @@ public class MockNode extends info.magnolia.test.mock.jcr.MockNode {
 	@Override
 	public void setPrimaryNodeType(final NodeType primaryNodeType) {
 		this.primaryNodeType = primaryNodeType;
+	}
+
+	@Override
+	public boolean isNodeType(final String nodeTypeName) {
+		return getPrimaryNodeType().isNodeType(nodeTypeName);
 	}
 
 	@Override

@@ -100,7 +100,7 @@ public class NodeService extends RepositoryExceptionDelegator {
 
 	private Optional<Node> getNextSibling(final Node node) {
 		final String nodeName = getOrThrow(node::getName);
-		return getParent(node).stream().flatMap(this::streamChildren).dropWhile(sibling -> Objects.equals(getOrThrow(sibling::getName), nodeName)).findFirst();
+		return getParent(node).stream().flatMap(this::streamChildren).dropWhile(sibling -> !Objects.equals(getOrThrow(sibling::getName), nodeName)).skip(1).findFirst();
 	}
 
 	public void move(final Node node, final Node newParent) {
