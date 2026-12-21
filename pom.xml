@@ -38,8 +38,8 @@
 
     <properties>
         <!--check for new versions:  mvn versions:display-property-updates -->
-        <magnolia.version>6.4.12</magnolia.version>
-        <spring.version>7.1.0</spring.version>
+        <magnolia.version>6.4.13</magnolia.version>
+        <spring.version>7.1.1</spring.version>
         <java-poet.version>1.13.0</java-poet.version>
 
         <!-- Testing -->
