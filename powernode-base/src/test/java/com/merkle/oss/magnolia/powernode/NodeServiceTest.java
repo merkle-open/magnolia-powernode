@@ -108,20 +108,24 @@ class NodeServiceTest {
 	void rename() throws RepositoryException {
 		final Node node1 = session.getRootNode().addNode("node1", "someNodeType");
 		final Node node2 = session.getRootNode().addNode("node2", "someNodeType");
-		final Node node3 = node2.addNode("node3", "someNodeType");
+		final Node node3 = session.getRootNode().addNode("node3", "someNodeType");
+		final Node node2_child1 = node2.addNode("node2_child1", "someNodeType");
 		try (MockedStatic<NodeTypes.LastModified> lastModified = mockStatic(NodeTypes.LastModified.class)) {
 			nodeService.rename(node1, "node1Renamed");
+			nodeService.rename(node2_child1, "node2_child1Renamed");
 			nodeService.rename(node3, "node3Renamed");
 			lastModified.verify(() -> NodeTypes.LastModified.update(node1));
+			lastModified.verify(() -> NodeTypes.LastModified.update(node2_child1));
 			lastModified.verify(() -> NodeTypes.LastModified.update(node3));
 			Optional<Node> node1Renamed = nodeService.getByPath(session, "/node1Renamed");
-			Optional<Node> node3Renamed = nodeService.getByPath(session, "/node2/node3Renamed");
+			Optional<Node> node2_child1Renamed = nodeService.getByPath(session, "/node2/node2_child1Renamed");
+			Optional<Node> node3Renamed = nodeService.getByPath(session, "/node3Renamed");
 			assertTrue(node1Renamed.isPresent());
-			assertTrue(node3Renamed.isPresent());
+			assertTrue(node2_child1Renamed.isPresent());
 
 			//assert order
 			assertEquals(
-					List.of(node1Renamed.get(), node2),
+					List.of(node1Renamed.get(), node2, node3Renamed.get()),
 					Lists.newArrayList((Iterator<Node>) session.getRootNode().getNodes())
 			);
 		}
